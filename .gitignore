@@ -59,3 +59,17 @@
 /.viminfo
 /.wget-hsts
 /.Xauthority
+
+# O repositório vive no HOME. Estado privado entra apenas no pacote cifrado.
+/.python_history
+/.npmrc
+/.npm-global/
+/.openclaw*/
+/.profile
+/config/filebrowser/
+/radarr-backups/
+/src/
+/gog
+/sftpgo/data/
+/migration/*.tar
+/migration/*.zst
