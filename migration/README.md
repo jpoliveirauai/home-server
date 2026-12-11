@@ -45,3 +45,7 @@ Para este servidor, recrie as redes externas com os dados de networks.json. Conf
     docker compose -p portainer -f ~/config/portainer/docker-compose.yaml up -d
 
 Restaure a estrutura e os links com layout.py e recoloque a mídia antes de ativar as stacks no Portainer. Para a stack de proxy preserve /data/compose/5 no host, pois a definição usa caminhos relativos. Use os projetos do inventário de stacks e confira nomes, variáveis de ambiente e imagens contra containers.json. Verifique o acesso ao Sonarr, ao qBittorrent e ao Plex e confira os anúncios dos torrents depois de restaurar a mídia. O backup cobre as configurações dos serviços Docker e não inclui a instalação Debian nem as camadas de imagens. Para uma nova captura, reserve uma janela de manutenção e execute migration/export-state.sh.
+
+### Painel do SFTPGo
+
+A stack sftp_go publica o painel web em 8090:8080 e o SFTP em 2022:2022. O painel da rede local fica em http://192.168.1.7:8090/web/admin/login. Ao restaurar a captura state-20261211T123144Z, use o Compose atualizado de stacks/data/compose/31/docker-compose.yml na stack sftp_go do Portainer antes de implantá-la. Essa captura do volume do Portainer é anterior à correção da porta.
