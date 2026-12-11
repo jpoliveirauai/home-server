@@ -14,3 +14,10 @@ Execute a restauração da estrutura como jpoliveirauai no servidor novo. O scri
 Em stacks/data/compose estão os projetos efetivamente implantados pelo Portainer. containers.json mapeia projeto, imagem, comando e montagens. networks.json registra drivers, sub-redes e gateways. volumes.json registra os nomes dos volumes e running.txt identifica os serviços ativos. Recrie as redes externas usadas pelas stacks com os mesmos nomes e sub-redes. O Compose do Portainer fica em config/portainer/docker-compose.yaml. Os caminhos /data/compose/5/data e /data/compose/5/letsencrypt no host contêm o estado do proxy.
 
 Para atualizar apenas os inventários após mudanças, execute migration/export-stacks.sh e regenere layout.json.gpg com python3 migration/layout.py save e gpg --encrypt --recipient-file migration/recipient.asc.
+
+O arquivo settings.tar.gz.gpg contém as configurações textuais selecionadas em config/, sftpgo/config e .config/systemd/user. Para inspecionar em uma pasta vazia, use:
+
+    mkdir -m 700 ~/restauracao/settings
+    gpg --decrypt migration/settings.tar.gz.gpg | tar -xz -C ~/restauracao/settings
+
+Para recuperar os dados completos dos aplicativos, incluindo bancos e certificados, é preciso também restaurar o estado persistente antes de subir as stacks.
